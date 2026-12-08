@@ -1,36 +1,36 @@
 // ==UserScript==
 // @name         GrepoSentry - Command Filter
 // @namespace    https://github.com/Gufettino/GrepoSentry
-// @version      1.0.15
-// @description  Filtro ordini avanzato per Grepolis. Separa rivolte blu/rosse dagli attacchi in modalità rivolta, corregge supporti outgoing e pulisce i tag nel dropdown.
+// @version      1.0.16
+// @description  Advanced command filter for Grepolis - Created by Gufettino | SilthersGaming.net
 // @author       Gufettino (SilthersGaming.net)
 // @match        http://*.grepolis.com/game/*
 // @match        https://*.grepolis.com/game/*
 // @exclude      view-source://*
-// @updateURL    https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry-Command-Filter.meta.js
-// @downloadURL  https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry%20-%20Command%20Filter.user.js
-// @homepageURL  https://discord.gg/4TA7F8SYJj
-// @supportURL   https://discord.gg/4TA7F8SYJj
-// @icon         https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/assets/logo.png
-// @icon64       https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/assets/logo.png
 // @grant        GM_addStyle
 // @grant        GM_xmlhttpRequest
 // @grant        GM_info
 // @connect      raw.githubusercontent.com
 // @run-at       document-idle
-// @copyright    2026+, grepolis.latavernadeglisbronzi.net | latavernadeglisbronzi.net | silthersgaming.net
+// @homepageURL  https://github.com/Gufettino/GrepoSentry/
+// @supportURL   https://discord.gg/4TA7F8SYJj
+// @downloadURL  https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry-Command-Filter.user.js
+// @updateURL    https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry-Command-Filter.meta.js
+// @icon         https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/assets/logo.png
+// @icon64       https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/assets/logo.png
+// @copyright    2026+, silthersgaming.net
 // ==/UserScript==
 
 (function () {
   'use strict';
 
-  var VERSION = (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) ? GM_info.script.version : '1.0.14';
+  var VERSION = (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) ? GM_info.script.version : '1.0.16';
   var AUTHOR = 'Gufettino';
   var SITE_URL = 'https://silthersgaming.net';
-  var PLUGIN_URL = 'https://grepolis.latavernadeglisbronzi.net';
-  var OFFICIAL_LOGO_URL = 'https://grepolis.latavernadeglisbronzi.net/logo.png';
-  var UPDATE_META_URL = 'https://grepolis.latavernadeglisbronzi.net/downloads/GrepoSentry-Command-Filter.meta.js';
-  var UPDATE_INSTALL_URL = 'https://grepolis.latavernadeglisbronzi.net/downloads/GrepoSentry-Command-Filter.user.js';
+  var PLUGIN_URL = 'https://github.com/Gufettino/GrepoSentry';
+  var OFFICIAL_LOGO_URL = 'https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/assets/logo.png';
+  var UPDATE_META_URL = 'https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry-Command-Filter.meta.js';
+  var UPDATE_INSTALL_URL = 'https://raw.githubusercontent.com/Gufettino/GrepoSentry/main/downloads/GrepoSentry-Command-Filter.user.js';
 
   var SERVER_ID = (function () {
     var m = window.location.hostname.match(/^([a-z]{2}\d+)\./i);
@@ -1131,7 +1131,7 @@
     about += '<div style="margin:4px 0 10px"><span id="gs-update-status" style="font-size:11px;color:#8b6914">' + escHtml(getUpdateStatusText()) + '</span> ';
     about += '<a id="gs-update-link" href="' + escAttr(UPDATE_INSTALL_URL) + '" target="_blank" rel="noopener noreferrer" style="display:none;font-size:11px;color:#c0392b;margin-left:8px">' + escHtml(tt('update_open')) + ' →</a></div>';
     about += '<p style="font-size:13px;margin-bottom:4px">Creato da <strong>' + escHtml(AUTHOR) + '</strong></p>';
-    about += '<p style="font-size:12px;color:#888;margin-bottom:12px"><a href="' + escAttr(SITE_URL) + '" target="_blank" style="color:#8b6914">silthersgaming.net</a> | <a href="' + escAttr(PLUGIN_URL) + '" target="_blank" style="color:#8b6914">grepolis.latavernadeglisbronzi.net</a></p>';
+    about += '<p style="font-size:12px;color:#888;margin-bottom:12px"><a href="' + escAttr(SITE_URL) + '" target="_blank" style="color:#8b6914">silthersgaming.net</a> | <a href="' + escAttr(PLUGIN_URL) + '" target="_blank" style="color:#8b6914">GitHub</a></p>';
     about += '<table style="width:100%;border-collapse:collapse;text-align:left;font-size:12px">';
     about += '<tr><td style="padding:6px 10px;color:#888;width:130px">' + escHtml(tt('server')) + '</td><td style="padding:6px 10px"><strong>' + escHtml(SERVER_ID) + '</strong></td></tr>';
     about += '<tr><td style="padding:6px 10px;color:#888">Fix 1.0.13</td><td style="padding:6px 10px">Rivolta Blu separata da Attacco Rivolta; support outgoing corretto; menu polis meno disturbato; tag personalizzati nascosti nel dropdown.</td></tr>';
